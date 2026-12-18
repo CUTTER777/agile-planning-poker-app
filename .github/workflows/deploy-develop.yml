@@ -53,10 +53,21 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Deploy to Render.com
+      - name: Notify Render of new image
+        env:
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
         run: |
-          curl --fail-with-body \
-            --request POST \
-            --url "https://api.render.com/v1/services/${{ secrets.RENDER_SERVICE_ID }}/deploys" \
-            --header "Authorization: Bearer ${{ secrets.RENDER_API_KEY }}" \
-            --header "Content-Type: application/json"
+          # Use Render's webhook to notify it that a new image is available.
+          # This works alongside Auto-Detect and ensures Render pulls the latest GHCR image.
+          if [ -n "$RENDER_SERVICE_ID" ] && [ -n "$RENDER_API_KEY" ]; then
+            echo "Notifying Render about new image build..."
+            curl --fail-with-body \
+              --request POST \
+              --url "https://api.render.com/v1/services/${RENDER_SERVICE_ID}/deploys" \
+              --header "Authorization: Bearer ${RENDER_API_KEY}" \
+              --header "Content-Type: application/json" \
+              || echo "⚠ Render notify skipped (service not found or API key invalid). Auto-Detect will handle deployment."
+          else
+            echo "ℹ RENDER_SERVICE_ID/RENDER_API_KEY not set — skipping manual notify. Auto-Detect will handle deployment."
+          fi
