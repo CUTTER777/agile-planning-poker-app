@@ -1,4 +1,4 @@
-﻿<!-- -- HEADER -- -->
+<!-- -- HEADER -- -->
 <header class="header">
   <a class="header-brand" href="#">
     <div class="brand-icon">
@@ -21,8 +21,7 @@
 </header>
 
 <!-- -- LANDING PAGE -- -->
-<ng-container *ngIf="!showForm">
-
+@if (!showForm) {
   <!-- -- HERO -- -->
   <section class="hero">
     <div class="hero-content">
@@ -64,10 +63,8 @@
         </div>
       </div>
     </div>
-
     <div class="hero-visual">
       <div class="mini-session">
-
         <!-- Mini header bar -->
         <div class="ms-header">
           <div class="ms-header-left">
@@ -76,22 +73,18 @@
           </div>
           <div class="ms-live-badge"><span class="ms-live-dot"></span>LIVE</div>
         </div>
-
         <!-- Table + sidebar layout -->
         <div class="ms-body">
-
           <!-- Poker table -->
           <div class="ms-table-wrap">
             <div class="ms-table">
               <div class="ms-felt"></div>
-
               <!-- Centre consensus -->
               <div class="ms-centre">
                 <div class="ms-centre-label">CONSENSUS</div>
                 <div class="ms-centre-val">5</div>
                 <div class="ms-centre-sub">STORY POINTS</div>
               </div>
-
               <!-- Players around oval -->
               <div class="ms-player" style="top:-14%;left:50%;transform:translate(-50%,0);">
                 <div class="ms-card" style="border-color:#dde5f0;color:#334155;">3</div>
@@ -125,7 +118,6 @@
               </div>
             </div>
           </div>
-
           <!-- Mini sidebar -->
           <div class="ms-sidebar">
             <div class="ms-sb-section">
@@ -158,9 +150,7 @@
               </div>
             </div>
           </div>
-
         </div>
-
         <!-- Mini dock -->
         <div class="ms-dock">
           <span class="ms-dock-lbl">Your estimate</span>
@@ -175,11 +165,9 @@
             <div class="ms-dc">?</div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
-
   <!-- -- HOW IT WORKS -- -->
   <section class="how-section">
     <div class="section-eyebrow">Workflow</div>
@@ -232,7 +220,6 @@
       </div>
     </div>
   </section>
-
   <!-- -- FEATURES -- -->
   <section class="features-section">
     <div class="section-eyebrow">Capabilities</div>
@@ -298,7 +285,6 @@
       </div>
     </div>
   </section>
-
   <!-- -- CTA BAND -- -->
   <section class="cta-band">
     <div class="cta-band-content">
@@ -316,7 +302,6 @@
       <button class="btn-band-ghost" (click)="showGameForm()">View Demo</button>
     </div>
   </section>
-
   <!-- -- FOOTER -- -->
   <footer class="footer">
     <div class="footer-left">
@@ -332,127 +317,133 @@
       Enterprise Edition &nbsp;&middot;&nbsp; SOC 2 Type II &nbsp;&middot;&nbsp; SSO / SAML 2.0
     </div>
   </footer>
-
-</ng-container>
+}
 
 <!-- -- CREATE GAME FORM -- -->
-<div class="form-overlay" *ngIf="showForm">
-  <div class="form-container">
-    <button class="back-btn" (click)="showForm = false">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Back
-    </button>
-
-    <div class="form-header">
-      <div class="form-eyebrow">New Session</div>
-      <h2 class="form-title">Configure your <strong>planning session</strong></h2>
-    </div>
-
-    <form [formGroup]="gameForm" (ngSubmit)="createGame()" class="game-form">
-      <div class="form-group">
-        <label for="gameName">Session name</label>
-        <input
-          type="text"
-          id="gameName"
-          formControlName="name"
-          placeholder="Enter session name"
-          required>
-      </div>
-
-      <div class="form-group">
-        <label for="votingSystem">Voting system</label>
-        <select id="votingSystem" formControlName="votingSystem">
-          <option *ngFor="let system of votingSystems; trackBy: trackByValue" [value]="system.value">
-            {{ system.label }}
-          </option>
-        </select>
-      </div>
-
-      <div class="advanced-settings-link" *ngIf="!showAdvancedSettings">
-        <a href="#" (click)="toggleAdvancedSettings(); $event.preventDefault()">Show advanced settings...</a>
-      </div>
-
-      <div class="advanced-settings" *ngIf="showAdvancedSettings">
-        <div class="advanced-settings-header">
-          <h3>Advanced Settings</h3>
-          <a href="#" (click)="toggleAdvancedSettings(); $event.preventDefault()">Hide advanced settings</a>
-        </div>
-
-        <div class="form-group">
-          <label for="whoCanReveal">Who can reveal cards</label>
-          <select id="whoCanReveal" formControlName="whoCanReveal">
-            <option *ngFor="let option of permissionOptions; trackBy: trackByValue" [value]="option.value">
-              {{ option.label }}
-            </option>
-          </select>
-          <small class="help-text">Players who are allowed to flip cards and show results.</small>
-        </div>
-
-        <div class="form-group">
-          <label for="whoCanManage">Who can manage issues</label>
-          <select id="whoCanManage" formControlName="whoCanManage">
-            <option *ngFor="let option of permissionOptions; trackBy: trackByValue" [value]="option.value">
-              {{ option.label }}
-            </option>
-          </select>
-          <small class="help-text">Players who are allowed to create, delete and edit issues in the sidebar.</small>
-        </div>
-
-        <div class="toggle-group">
-          <div class="toggle-item">
-            <label class="toggle-label">
-              <input type="checkbox" formControlName="autoReveal">
-              <span class="toggle-switch"></span>
-              <div class="toggle-content">
-                <strong>Auto-reveal cards</strong>
-                <small>Show cards automatically after everyone voted.</small>
-              </div>
-            </label>
-          </div>
-          <div class="toggle-item">
-            <label class="toggle-label">
-              <input type="checkbox" formControlName="enableFunFeatures">
-              <span class="toggle-switch"></span>
-              <div class="toggle-content">
-                <strong>Enable fun features</strong>
-                <small>Allow players to throw projectiles at each other in this game.</small>
-              </div>
-            </label>
-          </div>
-          <div class="toggle-item">
-            <label class="toggle-label">
-              <input type="checkbox" formControlName="showAverage">
-              <span class="toggle-switch"></span>
-              <div class="toggle-content">
-                <strong>Show average in results</strong>
-                <small>Include the average value in the results of the voting.</small>
-              </div>
-            </label>
-          </div>
-          <div class="toggle-item">
-            <label class="toggle-label">
-              <input type="checkbox" formControlName="showCountdown">
-              <span class="toggle-switch"></span>
-              <div class="toggle-content">
-                <strong>Show countdown animation</strong>
-                <small>A countdown is shown when revealing cards to ensure last-second votes are recorded.</small>
-              </div>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <button type="submit" class="create-button" [disabled]="gameForm.invalid || isCreating">
-        <span *ngIf="!isCreating">
-          Create Session
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span *ngIf="isCreating">Creating...</span>
+@if (showForm) {
+  <div class="form-overlay">
+    <div class="form-container">
+      <button class="back-btn" (click)="showForm = false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M13 8H3M7 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
       </button>
-    </form>
-  </div>
-</div>
+      <div class="form-header">
+        <div class="form-eyebrow">New Session</div>
+        <h2 class="form-title">Configure your <strong>planning session</strong></h2>
+      </div>
+      <form [formGroup]="gameForm" (ngSubmit)="createGame()" class="game-form">
+        <div class="form-group">
+          <label for="gameName">Session name</label>
+          <input
+            type="text"
+            id="gameName"
+            formControlName="name"
+            placeholder="Enter session name"
+            required>
+          </div>
+          <div class="form-group">
+            <label for="votingSystem">Voting system</label>
+            <select id="votingSystem" formControlName="votingSystem">
+              @for (system of votingSystems; track trackByValue($index, system)) {
+                <option [value]="system.value">
+                  {{ system.label }}
+                </option>
+              }
+            </select>
+          </div>
+          @if (!showAdvancedSettings) {
+            <div class="advanced-settings-link">
+              <a href="#" (click)="toggleAdvancedSettings(); $event.preventDefault()">Show advanced settings...</a>
+            </div>
+          }
+          @if (showAdvancedSettings) {
+            <div class="advanced-settings">
+              <div class="advanced-settings-header">
+                <h3>Advanced Settings</h3>
+                <a href="#" (click)="toggleAdvancedSettings(); $event.preventDefault()">Hide advanced settings</a>
+              </div>
+              <div class="form-group">
+                <label for="whoCanReveal">Who can reveal cards</label>
+                <select id="whoCanReveal" formControlName="whoCanReveal">
+                  @for (option of permissionOptions; track trackByValue($index, option)) {
+                    <option [value]="option.value">
+                      {{ option.label }}
+                    </option>
+                  }
+                </select>
+                <small class="help-text">Players who are allowed to flip cards and show results.</small>
+              </div>
+              <div class="form-group">
+                <label for="whoCanManage">Who can manage issues</label>
+                <select id="whoCanManage" formControlName="whoCanManage">
+                  @for (option of permissionOptions; track trackByValue($index, option)) {
+                    <option [value]="option.value">
+                      {{ option.label }}
+                    </option>
+                  }
+                </select>
+                <small class="help-text">Players who are allowed to create, delete and edit issues in the sidebar.</small>
+              </div>
+              <div class="toggle-group">
+                <div class="toggle-item">
+                  <label class="toggle-label">
+                    <input type="checkbox" formControlName="autoReveal">
+                    <span class="toggle-switch"></span>
+                    <div class="toggle-content">
+                      <strong>Auto-reveal cards</strong>
+                      <small>Show cards automatically after everyone voted.</small>
+                    </div>
+                  </label>
+                </div>
+                <div class="toggle-item">
+                  <label class="toggle-label">
+                    <input type="checkbox" formControlName="enableFunFeatures">
+                    <span class="toggle-switch"></span>
+                    <div class="toggle-content">
+                      <strong>Enable fun features</strong>
+                      <small>Allow players to throw projectiles at each other in this game.</small>
+                    </div>
+                  </label>
+                </div>
+                <div class="toggle-item">
+                  <label class="toggle-label">
+                    <input type="checkbox" formControlName="showAverage">
+                    <span class="toggle-switch"></span>
+                    <div class="toggle-content">
+                      <strong>Show average in results</strong>
+                      <small>Include the average value in the results of the voting.</small>
+                    </div>
+                  </label>
+                </div>
+                <div class="toggle-item">
+                  <label class="toggle-label">
+                    <input type="checkbox" formControlName="showCountdown">
+                    <span class="toggle-switch"></span>
+                    <div class="toggle-content">
+                      <strong>Show countdown animation</strong>
+                      <small>A countdown is shown when revealing cards to ensure last-second votes are recorded.</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          }
+          <button type="submit" class="create-button" [disabled]="gameForm.invalid || isCreating">
+            @if (!isCreating) {
+              <span>
+                Create Session
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            }
+            @if (isCreating) {
+              <span>Creating...</span>
+            }
+          </button>
+        </form>
+      </div>
+    </div>
+  }

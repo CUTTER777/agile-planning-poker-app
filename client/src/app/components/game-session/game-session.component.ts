@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
@@ -8,11 +8,11 @@ import { SocketService, GameState, Player, VoteResults } from '../../services/so
 import { GameService } from '../../services/game.service';
 
 @Component({
-  selector: 'app-game-session',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule],
-  templateUrl: './game-session.component.html',
-  styleUrl: './game-session.component.scss'
+    selector: 'app-game-session',
+    imports: [CommonModule, ReactiveFormsModule, FormsModule],
+    templateUrl: './game-session.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './game-session.component.scss'
 })
 export class GameSessionComponent implements OnInit, OnDestroy {
   gameState: GameState | null = null;

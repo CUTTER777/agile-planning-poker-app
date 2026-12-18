@@ -1,7 +1,7 @@
 {
   "name": "agile-planning-poker-app",
-  "version": "1.0.0",
-  "description": "Agile Planning Poker application with Angular 18 frontend and Node.js Express backend",
+  "version": "1.1.0",
+  "description": "Agile Planning Poker application with Angular 22 frontend and Node.js Express backend",
   "main": "server/index.js",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",

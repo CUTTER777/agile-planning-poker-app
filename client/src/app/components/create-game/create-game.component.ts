@@ -1,16 +1,16 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { GameService } from '../../services/game.service';
 import { GameConfig, SocketService } from '../../services/socket.service';
 
 @Component({
-  selector: 'app-create-game',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './create-game.component.html',
-  styleUrl: './create-game.component.scss'
+    selector: 'app-create-game',
+    imports: [ReactiveFormsModule],
+    templateUrl: './create-game.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './create-game.component.scss'
 })
 export class CreateGameComponent implements OnInit {
   gameForm: FormGroup;
