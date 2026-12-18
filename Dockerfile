@@ -1,6 +1,6 @@
 # Multi-stage build for Windows Docker Desktop compatibility
-# Stage 1: Build Angular app
-FROM node:18-alpine AS angular-build
+# Stage 1: Build Angular app (requires Node.js 22+ per Angular 22)
+FROM node:22-alpine AS angular-build
 
 # Set working directory for Angular build
 WORKDIR /app/client
@@ -28,8 +28,9 @@ RUN npm ci --only=production
 # Stage 3: Final production image
 FROM node:18-alpine AS production
 
-# Set working directory
+# Set working directory and port (Render.com expects 10000)
 WORKDIR /app
+ENV PORT=10000
 
 # Copy server dependencies and code
 COPY --from=server-build /app/server/node_modules ./node_modules
