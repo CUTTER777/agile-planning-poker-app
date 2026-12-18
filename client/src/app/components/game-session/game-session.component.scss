@@ -1282,3 +1282,16 @@
   transition: all 0.15s;
   &:hover { color: var(--navy-700); border-color: var(--border-mid); background: var(--bg-tint); }
 }
+
+/* ─── VERSION FOOTER ─── */
+.version-footer {
+  position: fixed;
+  bottom: 16px;
+  right: 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--slate-300);
+  z-index: 50;
+  user-select: none;
+}
