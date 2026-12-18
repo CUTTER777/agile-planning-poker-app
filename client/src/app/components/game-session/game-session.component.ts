@@ -6,6 +6,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { SocketService, GameState, Player, VoteResults } from '../../services/socket.service';
 import { GameService } from '../../services/game.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
     selector: 'app-game-session',
@@ -44,6 +45,8 @@ export class GameSessionComponent implements OnInit, OnDestroy {
   cursorY = 0;
   showCustomCursor = false;
   
+  version = environment.version;
+
   // Countdown properties
   showCountdown = false;
   countdownValue = 3;
