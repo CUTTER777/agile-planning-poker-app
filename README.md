@@ -1,6 +1,6 @@
 # Agile Planning Poker
 
-A modern, open-source Planning Poker application for agile estimation sessions, built with Angular 18 and a Node.js / Express backend with real-time WebSocket support.
+A modern, open-source Planning Poker application for agile estimation sessions, built with Angular 22 and a Node.js / Express backend with real-time WebSocket support.
 
 ![Planning Poker](https://img.shields.io/badge/Planning%20Poker-Real%20Time-blue)
 ![Angular](https://img.shields.io/badge/Angular-18-red)
@@ -57,8 +57,8 @@ A modern, open-source Planning Poker application for agile estimation sessions, 
 
 ## 🛠 Tech Stack
 
-### Frontend (Angular 18)
-- **Angular 18**: Latest Angular with standalone components
+### Frontend (Angular 22)
+- **Angular 22**: Latest Angular with standalone components and block control flow syntax
 - **TypeScript 5.5**: Full type safety and modern JavaScript features
 - **RxJS**: Reactive programming for real-time updates
 - **Angular Forms**: Reactive forms with validation
@@ -85,7 +85,7 @@ A modern, open-source Planning Poker application for agile estimation sessions, 
 
 ```
 agile-planning-poker-app/
-├── client/                          # Angular 18 frontend application
+├── client/                          # Angular 22 frontend application
 │   ├── src/
 │   │   ├── app/
 │   │   │   ├── components/
@@ -204,7 +204,7 @@ The application will be available at `http://localhost:8089`
 ## 🏗️ Development Architecture
 
 ### Frontend Architecture
-- **Standalone Components**: Modern Angular 18 architecture
+- **Standalone Components**: Modern Angular 22 architecture with block control flow syntax
 - **Reactive Forms**: Form validation and user input
 - **RxJS Observables**: State management and real-time updates
 - **Socket.io Client**: Bidirectional real-time communication
@@ -645,4 +645,4 @@ Developed by **Xidisk Software Solutions**
 
 © 2026 Xidisk Software Solutions. All rights reserved.
 
-Built with ❤️ using Angular 18 and Node.js
+Built with ❤️ using Angular 22 and Node.js

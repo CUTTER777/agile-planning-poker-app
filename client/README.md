@@ -1,10 +1,10 @@
 # Planning Poker - Angular Frontend
 
-The frontend client for the Agile Planning Poker application, built with Angular 18 using modern standalone components architecture.
+The frontend client for the Agile Planning Poker application, built with Angular 22 using modern standalone components and block control flow syntax.
 
 ## 🏗️ Architecture
 
-This Angular 18 application follows modern best practices:
+This Angular 22 application follows modern best practices:
 - **Standalone Components**: No NgModules, using standalone components throughout
 - **Reactive Programming**: RxJS for state management and real-time updates
 - **TypeScript**: Strict type checking and modern JavaScript features
@@ -142,16 +142,16 @@ ng generate component component-name --standalone
 ## 📦 Dependencies
 
 ### Core Dependencies
-- `@angular/core ^18.2.0`: Angular framework
-- `@angular/router ^18.2.0`: Routing and navigation
-- `@angular/forms ^18.2.0`: Reactive forms
+- `@angular/core ^22.3.4`: Angular framework
+- `@angular/router ^22.3.4`: Routing and navigation
+- `@angular/forms ^22.3.4`: Reactive forms
 - `socket.io-client ^4.8.3`: Real-time communication
 - `qrcode ^1.5.4`: QR code generation
 - `rxjs ~7.8.0`: Reactive programming
 
 ### Development Dependencies
-- `@angular/cli ^18.2.21`: Angular CLI tools
-- `typescript ~5.5.2`: TypeScript compiler
+- `@angular/cli ^22.3.2`: Angular CLI tools
+- `typescript ~6.0.3`: TypeScript compiler
 - `karma`: Test runner
 - `jasmine`: Testing framework
 
@@ -177,4 +177,4 @@ ng generate component component-name --standalone
 - [RxJS Documentation](https://rxjs.dev/)
 - [Socket.io Client Documentation](https://socket.io/docs/v4/client-api/)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
