@@ -54,9 +54,9 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Deploy to Render.com
-        uses: johnbeynon/render-deploy-action@v0.0.12
-        with:
-          service-id: ${{ secrets.RENDER_SERVICE_ID }}
-          api-key: ${{ secrets.RENDER_API_KEY }}
-          wait-for-deployment: true
-          render-region: us
+        run: |
+          curl --fail-with-body \
+            --request POST \
+            --url "https://api.render.com/v1/services/${{ secrets.RENDER_SERVICE_ID }}/deploys" \
+            --header "Authorization: Bearer ${{ secrets.RENDER_API_KEY }}" \
+            --header "Content-Type: application/json"
